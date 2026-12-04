@@ -2,7 +2,7 @@
 import { ArrowRight, BadgeCheck, CalendarDays, FlaskConical, Languages, Calculator, Atom, BookOpenText, Globe, MapPin, Search, Star, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { fee } from "@/lib/constants";
 
 /* Five real-looking listings. Each card shows different, accurate detail:
@@ -15,42 +15,12 @@ const CARDS = [
   { subject: "Quran", title: "Tajweed for Beginners", level: "Any level", mode: "Online", format: "1-on-1", schedule: "Daily · After Asr", fee: 1500, tutor: "Hafez A.", rating: 4.9, Icon: BookOpenText, tint: "bg-[#fff1d6] dark:bg-[#4a3a14]", rot: "md:rotate-[9deg] md:translate-y-14" },
 ];
 
-/* Flips `shown` to true once the element scrolls into view (instantly if the user prefers reduced motion). */
-function useReveal() {
-  const ref = useRef(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShown(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return [ref, shown];
-}
-
-function HeroCard({ c, shown, delay = 0 }) {
+function HeroCard({ c, delay = 0 }) {
   return (
     <div
-      className={`reveal-card relative shrink-0 snap-center hover:z-20 ${c.center ? "md:z-10" : ""}`}
+      className="hero-card-enter relative shrink-0 snap-center hover:z-20"
       style={{
-        opacity: shown ? 1 : 0,
-        transform: shown ? "none" : "translateY(120px)",
-        transitionDelay: shown ? `${delay}ms` : "0ms",
+        animationDelay: `${delay}ms`,
       }}
     >
       <Link
@@ -89,7 +59,6 @@ export default function Hero() {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [mode, setMode] = useState("All");
-  const [fanRef, shown] = useReveal();
 
   function submit(e) {
     e.preventDefault();
@@ -144,12 +113,16 @@ export default function Hero() {
       </div>
 
       {/* Fan of listing cards: scrolls sideways on phones, fans out on desktop and is cropped by the section edge */}
-      <div ref={fanRef} className="relative mx-auto mt-14 max-w-[1200px]">
+      <div className="relative mx-auto mt-14 max-w-[1200px]">
         <span className="absolute left-[14%] top-0 z-20 hidden -rotate-6 rounded-xl rounded-bl-sm bg-primary px-3 py-1.5 text-xs font-bold text-primary-content shadow-lift md:block">10k+ Tuitions</span>
         <span className="absolute right-[14%] top-0 z-20 hidden rotate-6 rounded-xl rounded-br-sm bg-mint px-3 py-1.5 text-xs font-bold text-[#14142b] shadow-lift md:block">5k+ Mentors</span>
         <div className="flex snap-x gap-4 overflow-x-auto px-6 pb-10 pt-6 md:h-[430px] md:snap-none md:justify-center md:gap-0 md:overflow-visible md:px-0 md:pb-0 md:pt-10" style={{ scrollbarWidth: "none" }}>
           {CARDS.map((c, i) => (
-            <HeroCard key={c.subject} c={c} shown={shown} delay={120 + Math.abs(i - 2) * 140} />
+            <HeroCard
+              key={c.subject}
+              c={c}
+              delay={300 + Math.abs(i - 2) * 140}
+            />
           ))}
         </div>
       </div>
