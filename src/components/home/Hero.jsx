@@ -66,9 +66,9 @@ export default function Hero() {
         {[1500, 1120, 760].map((s, i) => (
           <div key={s} className="absolute left-1/2 rounded-full border border-primary/10" style={{ width: s, height: s, top: 360 + i * 130, transform: "translateX(-50%)", background: `radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-primary) ${7 + i * 4}%, transparent), transparent 70%)` }} />
         ))}
-        <div className="absolute right-[8%] top-[150px] hidden size-24 rounded-full bg-amber/90 blur-[1px] md:block" />
-        <div className="absolute left-[6%] top-[230px] hidden size-10 rounded-full bg-coral/80 md:block" />
-        <div className="absolute left-[11%] top-[120px] hidden size-5 rounded-full bg-primary/60 md:block" />
+        <div className="roam-a absolute right-[8%] top-[150px] hidden size-24 rounded-full bg-amber/90 blur-[1px] md:block" />
+<div className="roam-b absolute left-[6%] top-[230px] hidden size-10 rounded-full bg-coral/80 md:block" />
+<div className="roam-c absolute left-[11%] top-[120px] hidden size-5 rounded-full bg-primary/60 md:block" />
       </div>
 
       <div className="container-x pt-14 text-center md:pt-20">
