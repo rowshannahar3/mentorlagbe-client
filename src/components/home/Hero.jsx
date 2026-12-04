@@ -2,7 +2,7 @@
 import { ArrowRight, BadgeCheck, CalendarDays, FlaskConical, Languages, Calculator, Atom, BookOpenText, Globe, MapPin, Search, Star, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fee } from "@/lib/constants";
 
 /* Five real-looking listings. Each card shows different, accurate detail:
@@ -15,33 +15,73 @@ const CARDS = [
   { subject: "Quran", title: "Tajweed for Beginners", level: "Any level", mode: "Online", format: "1-on-1", schedule: "Daily · After Asr", fee: 1500, tutor: "Hafez A.", rating: 4.9, Icon: BookOpenText, tint: "bg-[#fff1d6] dark:bg-[#4a3a14]", rot: "md:rotate-[9deg] md:translate-y-14" },
 ];
 
-function HeroCard({ c }) {
+/* Flips `shown` to true once the element scrolls into view (instantly if the user prefers reduced motion). */
+function useReveal() {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return [ref, shown];
+}
+
+function HeroCard({ c, shown, delay = 0 }) {
   return (
-    <Link href={`/tuitions?subject=${encodeURIComponent(c.subject)}`} className={`group relative flex w-[240px] shrink-0 snap-center flex-col rounded-[28px] border border-white/70 p-4 shadow-lift transition-transform duration-300 hover:z-20 md:w-[212px] md:mx-1.5 md:hover:!rotate-0 md:hover:-translate-y-2 dark:border-white/10 ${c.tint} ${c.rot} ${c.center ? "md:w-[244px]" : ""}`}>
-      <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1 rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-[#14142b] dark:bg-white/15 dark:text-white">
-          {c.mode === "Online" ? <Globe size={12} /> : <MapPin size={12} />} {c.mode}
-        </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-[#14142b] dark:bg-white/15 dark:text-white">
-          <Users size={12} /> {c.format}
-        </span>
-      </div>
-      <div className="my-5 grid place-items-center">
-        <span className="grid size-20 place-items-center rounded-3xl bg-white shadow-card dark:bg-[#1a1833]">
-          <c.Icon size={38} strokeWidth={1.6} className="text-primary" />
-        </span>
-      </div>
-      <p className="text-xs font-semibold text-muted">{c.subject} · {c.level}</p>
-      <h3 className="font-display text-[1.15rem] font-bold leading-snug text-[#14142b] dark:text-white">{c.title}</h3>
-      <p className="mt-2 flex items-center gap-1.5 text-xs text-muted"><CalendarDays size={13} /> {c.schedule}</p>
-      <div className="mt-4 flex items-center justify-between rounded-2xl bg-white/85 py-2 pl-3.5 pr-2 dark:bg-[#1a1833]/90">
-        <div>
-          <p className="text-[15px] font-bold leading-tight text-[#14142b] dark:text-white">{fee(c.fee)}<span className="text-xs font-medium text-muted">/mo</span></p>
-          <p className="flex items-center gap-1 text-[11px] text-muted"><Star size={11} className="fill-amber text-amber" /> {c.rating} · {c.tutor}</p>
+    <div
+      className={`reveal-card relative shrink-0 snap-center hover:z-20 ${c.center ? "md:z-10" : ""}`}
+      style={{
+        opacity: shown ? 1 : 0,
+        transform: shown ? "none" : "translateY(120px)",
+        transitionDelay: shown ? `${delay}ms` : "0ms",
+      }}
+    >
+      <Link
+        href={`/tuitions?subject=${encodeURIComponent(c.subject)}`}
+        className={`group relative flex w-[240px] flex-col rounded-[28px] border border-white/70 p-4 shadow-lift transition-transform duration-300 md:w-[212px] md:mx-1.5 md:hover:!rotate-0 md:hover:-translate-y-2 dark:border-white/10 ${c.tint} ${c.rot} ${c.center ? "md:w-[244px]" : ""}`}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-[#14142b] dark:bg-white/15 dark:text-white">
+            {c.mode === "Online" ? <Globe size={12} /> : <MapPin size={12} />} {c.mode}
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-[#14142b] dark:bg-white/15 dark:text-white">
+            <Users size={12} /> {c.format}
+          </span>
         </div>
-        <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-content transition group-hover:translate-x-0.5"><ArrowRight size={17} /></span>
-      </div>
-    </Link>
+        <div className="my-5 grid place-items-center">
+          <span className="grid size-20 place-items-center rounded-3xl bg-white shadow-card dark:bg-[#1a1833]">
+            <c.Icon size={38} strokeWidth={1.6} className="text-primary" />
+          </span>
+        </div>
+        <p className="text-xs font-semibold text-muted">{c.subject} · {c.level}</p>
+        <h3 className="font-display text-[1.15rem] font-bold leading-snug text-[#14142b] dark:text-white">{c.title}</h3>
+        <p className="mt-2 flex items-center gap-1.5 text-xs text-muted"><CalendarDays size={13} /> {c.schedule}</p>
+        <div className="mt-4 flex items-center justify-between rounded-2xl bg-white/85 py-2 pl-3.5 pr-2 dark:bg-[#1a1833]/90">
+          <div>
+            <p className="text-[15px] font-bold leading-tight text-[#14142b] dark:text-white">{fee(c.fee)}<span className="text-xs font-medium text-muted">/mo</span></p>
+            <p className="flex items-center gap-1 text-[11px] text-muted"><Star size={11} className="fill-amber text-amber" /> {c.rating} · {c.tutor}</p>
+          </div>
+          <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-content transition group-hover:translate-x-0.5"><ArrowRight size={17} /></span>
+        </div>
+      </Link>
+    </div>
   );
 }
 
@@ -49,6 +89,7 @@ export default function Hero() {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [mode, setMode] = useState("All");
+  const [fanRef, shown] = useReveal();
 
   function submit(e) {
     e.preventDefault();
@@ -60,7 +101,7 @@ export default function Hero() {
 
   return (
     <section className="relative isolate overflow-hidden pt-[72px]">
-      {/* Concentric rings + sun: pure shapes, no images */}
+      {/* Concentric rings + roaming balls: pure shapes, no images */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-gradient-to-b from-base-100 via-base-200 to-base-200 dark:from-base-200 dark:via-base-200 dark:to-base-200" />
         {[1500, 1120, 760].map((s, i) => (
@@ -103,12 +144,12 @@ export default function Hero() {
       </div>
 
       {/* Fan of listing cards: scrolls sideways on phones, fans out on desktop and is cropped by the section edge */}
-      <div className="relative mx-auto mt-14 max-w-[1200px]">
+      <div ref={fanRef} className="relative mx-auto mt-14 max-w-[1200px]">
         <span className="absolute left-[14%] top-0 z-20 hidden -rotate-6 rounded-xl rounded-bl-sm bg-primary px-3 py-1.5 text-xs font-bold text-primary-content shadow-lift md:block">10k+ Tuitions</span>
         <span className="absolute right-[14%] top-0 z-20 hidden rotate-6 rounded-xl rounded-br-sm bg-mint px-3 py-1.5 text-xs font-bold text-[#14142b] shadow-lift md:block">5k+ Mentors</span>
         <div className="flex snap-x gap-4 overflow-x-auto px-6 pb-10 pt-6 md:h-[430px] md:snap-none md:justify-center md:gap-0 md:overflow-visible md:px-0 md:pb-0 md:pt-10" style={{ scrollbarWidth: "none" }}>
           {CARDS.map((c, i) => (
-            <HeroCard key={c.subject} c={c} delay={400 + Math.abs(i - 2) * 140} />
+            <HeroCard key={c.subject} c={c} shown={shown} delay={120 + Math.abs(i - 2) * 140} />
           ))}
         </div>
       </div>
