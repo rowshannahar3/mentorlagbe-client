@@ -219,42 +219,134 @@
 
 /* Hero: decorative balls that slowly roam around */
 @keyframes roam-a {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  25%      { transform: translate3d(-60px, 40px, 0) scale(1.05); }
-  50%      { transform: translate3d(-20px, 90px, 0) scale(0.97); }
-  75%      { transform: translate3d(40px, 30px, 0) scale(1.04); }
-}
-@keyframes roam-b {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  30%      { transform: translate3d(70px, -40px, 0); }
-  60%      { transform: translate3d(30px, 70px, 0); }
-  80%      { transform: translate3d(-20px, 20px, 0); }
-}
-@keyframes roam-c {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  33%      { transform: translate3d(50px, 60px, 0); }
-  66%      { transform: translate3d(90px, -20px, 0); }
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate3d(-60px, 40px, 0) scale(1.05);
+  }
+
+  50% {
+    transform: translate3d(-20px, 90px, 0) scale(0.97);
+  }
+
+  75% {
+    transform: translate3d(40px, 30px, 0) scale(1.04);
+  }
 }
 
-.roam-a { animation: roam-a 16s ease-in-out infinite; will-change: transform; }
-.roam-b { animation: roam-b 13s ease-in-out infinite -4s; will-change: transform; }
-.roam-c { animation: roam-c 10s ease-in-out infinite -7s; will-change: transform; }
+@keyframes roam-b {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  30% {
+    transform: translate3d(70px, -40px, 0);
+  }
+
+  60% {
+    transform: translate3d(30px, 70px, 0);
+  }
+
+  80% {
+    transform: translate3d(-20px, 20px, 0);
+  }
+}
+
+@keyframes roam-c {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  33% {
+    transform: translate3d(50px, 60px, 0);
+  }
+
+  66% {
+    transform: translate3d(90px, -20px, 0);
+  }
+}
+
+.roam-a {
+  animation: roam-a 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.roam-b {
+  animation: roam-b 13s ease-in-out infinite -4s;
+  will-change: transform;
+}
+
+.roam-c {
+  animation: roam-c 10s ease-in-out infinite -7s;
+  will-change: transform;
+}
+
+@keyframes roam-d {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  30% {
+    transform: translate3d(-45px, 35px, 0);
+  }
+
+  65% {
+    transform: translate3d(25px, 75px, 0);
+  }
+}
+
+.roam-d {
+  animation: roam-d 12s ease-in-out infinite -2s;
+  will-change: transform;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .roam-a, .roam-b, .roam-c { animation: none; }
+  .roam-d {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .roam-a,
+  .roam-b,
+  .roam-c {
+    animation: none;
+  }
 }
 
 /* Hero: listing cards rise into view */
 @keyframes card-rise {
-  from { opacity: 0; transform: translateY(110px) scale(0.94); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(110px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
+
 .card-rise {
   animation: card-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: var(--d, 0ms);
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .card-rise { animation: none; }
+  .card-rise {
+    animation: none;
+  }
 }
 
 /* ---------- Marquee ---------- */
