@@ -99,11 +99,6 @@ export default function Hero() {
           </form>
           <Link href="/sign-up?role=tutor" className="btn btn-amber h-[62px] rounded-2xl px-6">Become a Mentor <ArrowRight size={18} /></Link>
         </div>
-        <p className="rise mt-4 text-sm text-muted" style={{ animationDelay: "240ms" }}>
-          Popular: {["Physics", "Mathematics", "IELTS", "Quran", "Programming"].map((s, i) => (
-            <span key={s}>{i > 0 && ", "}<Link href={`/tuitions?subject=${s}`} className="font-semibold text-base-content underline-offset-4 hover:text-primary hover:underline">{s}</Link></span>
-          ))}
-        </p>
       </div>
 
       {/* Fan of listing cards: scrolls sideways on phones, fans out on desktop and is cropped by the section edge */}

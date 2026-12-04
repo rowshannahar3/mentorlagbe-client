@@ -6,7 +6,7 @@ export default function SubjectMarquee() {
   const loop = [...SUBJECTS, ...SUBJECTS];
   return (
     <section className="border-y border-base-300/70 bg-base-100 py-10" aria-label="Subjects taught on MentorLagbe">
-      <p className="mb-7 text-center text-sm font-medium text-muted">Mentors teach everything from school curriculum to Quran, IELTS and coding</p>
+      <p className="mb-7 text-center text-sm font-medium text-muted">Explore Subjects to Learn and Teach</p>
       <div className="marquee-mask overflow-hidden">
         <ul className="marquee-track flex items-center gap-14 pr-14">
           {loop.map((s, i) => (
