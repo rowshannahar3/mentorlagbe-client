@@ -67,8 +67,8 @@ export default function Hero() {
           <div key={s} className="absolute left-1/2 rounded-full border border-primary/10" style={{ width: s, height: s, top: 360 + i * 130, transform: "translateX(-50%)", background: `radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-primary) ${7 + i * 4}%, transparent), transparent 70%)` }} />
         ))}
         <div className="roam-a absolute right-[8%] top-[150px] hidden size-24 rounded-full bg-amber/90 blur-[1px] md:block" />
-<div className="roam-b absolute left-[6%] top-[230px] hidden size-10 rounded-full bg-coral/80 md:block" />
-<div className="roam-c absolute left-[11%] top-[120px] hidden size-5 rounded-full bg-primary/60 md:block" />
+        <div className="roam-b absolute left-[6%] top-[230px] hidden size-10 rounded-full bg-coral/80 md:block" />
+        <div className="roam-c absolute left-[11%] top-[120px] hidden size-5 rounded-full bg-primary/60 md:block" />
       </div>
 
       <div className="container-x pt-14 text-center md:pt-20">
@@ -106,7 +106,9 @@ export default function Hero() {
         <span className="absolute left-[14%] top-0 z-20 hidden -rotate-6 rounded-xl rounded-bl-sm bg-primary px-3 py-1.5 text-xs font-bold text-primary-content shadow-lift md:block">10k+ Tuitions</span>
         <span className="absolute right-[14%] top-0 z-20 hidden rotate-6 rounded-xl rounded-br-sm bg-mint px-3 py-1.5 text-xs font-bold text-[#14142b] shadow-lift md:block">5k+ Mentors</span>
         <div className="flex snap-x gap-4 overflow-x-auto px-6 pb-10 pt-6 md:h-[430px] md:snap-none md:justify-center md:gap-0 md:overflow-visible md:px-0 md:pb-0 md:pt-10" style={{ scrollbarWidth: "none" }}>
-          {CARDS.map((c) => <HeroCard key={c.subject} c={c} />)}
+          {CARDS.map((c, i) => (
+            <HeroCard key={c.subject} c={c} delay={400 + Math.abs(i - 2) * 140} />
+          ))}
         </div>
       </div>
     </section>
